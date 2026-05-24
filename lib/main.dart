@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart'; // Import Hive
+import 'screens/test_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,13 +21,7 @@ class CaterSmartApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.orange, // Tema warna dasar katering
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            "Template CaterSmart Siap! Silakan Orang B mulai ngoding UI.",
-          ),
-        ),
-      ),
+      home: const Scaffold(body: const TestScreen()),
     );
   }
 }
