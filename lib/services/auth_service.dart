@@ -1,28 +1,22 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthService {
-  // Alat untuk menyimpan data ke memori rahasia HP
+  // Membuat instance brankas aman
   static const _storage = FlutterSecureStorage();
 
-  // Simpan Token & Data User setelah login sukses
-  static Future<void> saveSession(String token, String nama) async {
-    await _storage.write(key: 'session_token', value: token);
-    await _storage.write(key: 'user_nama', value: nama);
+  // Menyimpan ID pengguna saat berhasil login
+  static Future<void> simpanUserId(int id) async {
+    await _storage.write(key: 'user_id', value: id.toString());
   }
 
-  // Cek apakah user sudah login atau belum
-  static Future<bool> isLoggedIn() async {
-    String? token = await _storage.read(key: 'session_token');
-    return token != null; // Jika ada token, berarti sudah login
+  // Mengambil ID pengguna (misalnya untuk checkout nanti)
+  static Future<int?> getUserId() async {
+    String? id = await _storage.read(key: 'user_id');
+    return id != null ? int.parse(id) : null;
   }
 
-  // Ambil nama user untuk dipajang di profil
-  static Future<String?> getNamaUser() async {
-    return await _storage.read(key: 'user_nama');
-  }
-
-  // Hapus session saat Logout
-  static Future<void> logout() async {
-    await _storage.deleteAll();
+  // Menghapus ID saat pengguna logout
+  static Future<void> hapusSesi() async {
+    await _storage.delete(key: 'user_id');
   }
 }

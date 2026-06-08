@@ -17,13 +17,13 @@ class MenuModel {
   // Fungsi "Sihir" untuk mengubah JSON (Map) menjadi Objek MenuModel
   factory MenuModel.fromJson(Map<String, dynamic> json) {
     return MenuModel(
-      id: int.tryParse(json['id'].toString()) ?? 0, 
+      id: int.tryParse(json['id'].toString()) ?? 0,
       // Sesuaikan dengan nama kolom di database: 'nama_makanan'
-      nama: json['nama_makanan'] ?? 'Tanpa Nama', 
+      nama: json['nama_makanan'] ?? 'Tanpa Nama',
       harga: int.tryParse(json['harga'].toString()) ?? 0,
       deskripsi: json['deskripsi'] ?? '-',
       // Sesuaikan dengan nama kolom di database: 'gambar_url'
-      gambar: json['gambar_url'] ?? '', 
+      gambar: json['gambar_url'] ?? '',
     );
   }
 
